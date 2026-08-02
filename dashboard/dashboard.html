@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Quest — Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="../shared/header.css">
+    <link rel="stylesheet" href="../shared/modals.css">
+    <link rel="stylesheet" href="../shared/responsive.css">
+    <link rel="stylesheet" href="../shared/click-animations.css">
+</head>
+<body>
+<div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="logo">SQL QUEST</div>
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-label">Score</span>
+                <span class="stat-value" id="score">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Lives</span>
+                <div class="lives" id="livesDisplay">
+                    <span class="heart">❤️</span>
+                    <span class="heart">❤️</span>
+                    <span class="heart">❤️</span>
+                </div>
+            </div>
+        </div>
+        <div class="user-info" id="userInfo" style="display:none;">
+            <span class="username" id="headerUsername"></span>
+            <span class="user-score">High Score: <strong id="headerHighScore">0</strong></span>
+            <button class="btn btn-small" onclick="showLeaderboard()">🏆 Leaderboard</button>
+            <button class="btn btn-small btn-logout" onclick="logout()">Logout</button>
+        </div>
+        <div class="guest-info" id="guestInfo">
+            <button class="btn btn-small" onclick="showLeaderboard()">🏆 Leaderboard</button>
+            <a href="/login/index.html"><button class="btn btn-small">Login</button></a>
+            <a href="/login/index.html"><button class="btn btn-small btn-primary">Register</button></a>
+        </div>
+    </header>
+
+    <!-- ===== START SCREEN ===== -->
+    <div class="start-screen" id="startScreen">
+        <h1 class="start-title">SQL QUEST</h1>
+        <p class="start-subtitle">Master SQL queries through interactive challenges. Write the right queries, earn points, and become a database master!</p>
+
+        <div class="start-difficulty">
+            <label>Select Your Difficulty</label>
+            <div class="difficulty-selector" style="max-width:400px;margin:0 auto;">
+                <button class="diff-btn easy active" data-diff="easy"   onclick="changeDifficulty('easy')">Easy</button>
+                <button class="diff-btn normal"      data-diff="normal" onclick="changeDifficulty('normal')">Normal</button>
+                <button class="diff-btn hard"        data-diff="hard"   onclick="changeDifficulty('hard')">Hard</button>
+            </div>
+        </div>
+
+        <div class="game-modes">
+            <button class="btn btn-primary btn-large" onclick="startGame()">Start Solo Game</button>
+            <div class="mode-buttons">
+                <a href="/guide.html" class="btn btn-guide">📖 Game Guide</a>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature feature-clickable" onclick="showFeatureInfo(0)"><div class="feature-icon">🎯</div><div class="feature-text">3 Difficulty Levels</div><div class="feature-hint">click to learn more</div></div>
+            <div class="feature feature-clickable" onclick="showFeatureInfo(1)"><div class="feature-icon">💡</div><div class="feature-text">Hint System</div><div class="feature-hint">click to learn more</div></div>
+            <div class="feature feature-clickable" onclick="showFeatureInfo(2)"><div class="feature-icon">❤️</div><div class="feature-text">3 Lives</div><div class="feature-hint">click to learn more</div></div>
+            <div class="feature feature-clickable" onclick="showFeatureInfo(3)"><div class="feature-icon">🏆</div><div class="feature-text">Leaderboard</div><div class="feature-hint">click to learn more</div></div>
+            <div class="feature feature-clickable" onclick="showFeatureInfo(4)"><div class="feature-icon">💬</div><div class="feature-text">SQL Chatbot</div><div class="feature-hint">click to learn more</div></div>
+        </div>
+    </div>
+
+    <!-- ===== GAME CONTAINER ===== -->
+    <div class="game-container" id="gameContainer">
+        <div class="game-toolbar">
+            <div class="difficulty-locked">
+                Difficulty: <span class="difficulty-locked-badge" id="activeDifficultyLabel">Easy</span>
+            </div>
+            <button class="btn btn-clear btn-small back-btn" onclick="quitToMenu()">⬅ Menu</button>
+        </div>
+
+        <div class="game-area">
+            <div class="panel">
+                <div class="panel-title">Question</div>
+                <span class="question-number" id="questionNumber">Question 1</span>
+                <p class="question-text" id="questionText">Loading question...</p>
+                <div class="schema">
+                    <div class="schema-title">📊 Database Schema</div>
+                    <div class="table-schema" id="schemaText"></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title">SQL Editor</div>
+                <div class="editor-container">
+                    <textarea class="sql-editor" id="sqlEditor"
+                        placeholder="Write your SQL query here..."
+                        spellcheck="false"></textarea>
+                </div>
+                <div class="hint-panel" id="hintPanel">
+                    <div class="hint-label">💡 HINT</div>
+                    <p class="hint-text" id="hintText"></p>
+                </div>
+                <div class="points-info">
+                    <span>Correct: <strong id="pointsValue">+100</strong></span>
+                    <span class="hint-cost">Hint: -50 pts</span>
+                </div>
+                <div class="editor-actions">
+                    <button class="btn btn-primary" onclick="submitAnswer()">Submit</button>
+                    <button class="btn btn-hint" id="hintBtn" onclick="showHint()">Hint</button>
+                    <button class="btn btn-clear" onclick="clearEditor()">Clear</button>
+                </div>
+                <p class="shortcut-hint">Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to submit</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== COMPLETION SCREEN ===== -->
+    <div class="end-screen" id="completionScreen" style="display:none;">
+        <div class="completion-badge">🎓</div>
+        <h1 class="start-title">DIFFICULTY COMPLETE!</h1>
+        <p class="start-subtitle">You finished all <span id="completionDifficulty"></span> questions!</p>
+        <div class="end-score" id="completionScore">0</div>
+        <div class="end-stats">
+            <div class="end-stat">
+                <div class="end-stat-value" id="completionAccuracy">0%</div>
+                <div class="end-stat-label">Accuracy</div>
+            </div>
+        </div>
+        <div class="game-modes" style="margin-top:1.5rem;">
+            <button class="btn btn-primary" onclick="restartGame()">Play Again</button>
+            <button class="btn btn-clear" onclick="quitToMenu()">Back to Menu</button>
+        </div>
+    </div>
+
+    <!-- ===== GAME OVER SCREEN ===== -->
+    <div class="end-screen" id="endScreen" style="display:none;">
+        <h1 class="start-title">GAME OVER</h1>
+        <p class="new-high-score" id="newHighScore" style="display:none;">🏆 NEW HIGH SCORE! 🏆</p>
+        <div class="end-score" id="finalScore">0</div>
+        <div class="end-stats">
+            <div class="end-stat"><div class="end-stat-value" id="totalQuestions">0</div><div class="end-stat-label">Questions Answered</div></div>
+            <div class="end-stat"><div class="end-stat-value" id="correctAnswers">0</div><div class="end-stat-label">Correct</div></div>
+            <div class="end-stat"><div class="end-stat-value" id="accuracy">0%</div><div class="end-stat-label">Accuracy</div></div>
+        </div>
+        <div class="game-modes" style="margin-top:1.5rem;">
+            <button class="btn btn-primary" onclick="restartGame()">Play Again</button>
+            <button class="btn btn-clear" onclick="quitToMenu()">Back to Menu</button>
+        </div>
+    </div>
+
+</div><!-- /.container -->
+
+<!-- ===== FEEDBACK MODAL ===== -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="feedbackModal">
+        <div class="modal-icon" id="modalIcon"></div>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-message" id="modalMessage"></p>
+        <div class="correct-answer" id="correctAnswerBox" style="display:none;">
+            <div class="hint-label">Correct Query:</div>
+            <code id="correctQuery"></code>
+        </div>
+        <div class="modal-points" id="modalPoints"></div>
+        <button class="btn btn-primary" onclick="nextQuestion()">Continue</button>
+    </div>
+</div>
+
+<!-- ===== LEADERBOARD MODAL ===== -->
+<div class="modal-overlay" id="leaderboardOverlay">
+    <div class="modal leaderboard-modal">
+        <h2 class="modal-title">🏆 Leaderboard</h2>
+        <div class="leaderboard-list" id="leaderboardList"></div>
+        <button class="btn btn-primary" onclick="closeLeaderboard()">Close</button>
+    </div>
+</div>
+
+<!-- ===== CHATBOT SIDE PANEL ===== -->
+<button class="chatbot-fab" id="chatbotFab" onclick="toggleChatbot()" title="SQL Assistant">
+    <span class="fab-icon fab-open">💬</span>
+    <span class="fab-icon fab-close">✕</span>
+    <span class="fab-badge" id="chatbotBadge"></span>
+</button>
+
+<div class="chatbot-panel" id="chatbotPanel">
+    <div class="chatbot-panel-header">
+        <div class="chatbot-panel-title">
+            <span class="chatbot-avatar">🤖</span>
+            <div>
+                <div class="chatbot-name">SQL Assistant <span class="ai-badge">AI</span></div>
+                <div class="chatbot-status"><span class="status-dot"></span> Powered by Llama 3.3</div>
+            </div>
+        </div>
+        <div class="chatbot-panel-actions">
+            <button class="chatbot-clear-btn" onclick="clearChat()" title="Clear chat">🗑️</button>
+            <button class="chatbot-panel-close" onclick="toggleChatbot()" title="Hide">‹</button>
+        </div>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages">
+        <div class="chatbot-message bot">
+            <span class="chat-icon">🤖</span>
+            <div class="message-content">Hi! I'm your AI SQL assistant powered by Llama 3.3. Ask me anything — SQL queries, concepts, how to fix errors, or any coding question related to databases!</div>
+        </div>
+    </div>
+    <div class="chatbot-suggestions" id="chatbotSuggestions">
+        <button class="suggestion-btn" onclick="askQuickQuestion('How do JOINs work? Give me an example')">How do JOINs work?</button>
+        <button class="suggestion-btn" onclick="askQuickQuestion('Explain GROUP BY with an example')">GROUP BY explained</button>
+        <button class="suggestion-btn" onclick="askQuickQuestion('What are window functions in SQL?')">Window functions</button>
+        <button class="suggestion-btn" onclick="askQuickQuestion('What is a subquery and when should I use one?')">Subqueries</button>
+        <button class="suggestion-btn" onclick="askQuickQuestion('Explain the difference between WHERE and HAVING')">WHERE vs HAVING</button>
+        <button class="suggestion-btn" onclick="askQuickQuestion('How do CTEs work in SQL?')">What are CTEs?</button>
+    </div>
+    <div class="chatbot-input-container">
+        <input type="text" id="chatbotInput"
+            placeholder="Ask anything about SQL or coding…"
+            onkeypress="handleChatbotKeyPress(event)">
+        <button class="btn-send" onclick="sendChatbotMessage()" title="Send">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+    </div>
+</div>
+
+<!-- ===== FEATURE INFO MODAL ===== -->
+<div class="modal-overlay" id="featureInfoOverlay" onclick="closeFeatureInfo(event)">
+    <div class="modal feature-info-modal">
+        <div class="feature-info-icon" id="featureInfoIcon"></div>
+        <h2 class="modal-title" id="featureInfoTitle"></h2>
+        <div class="feature-info-divider"></div>
+        <p class="feature-info-desc" id="featureInfoDesc"></p>
+        <div class="feature-info-highlights" id="featureInfoHighlights"></div>
+        <button class="btn btn-primary" onclick="closeFeatureInfo()">Got it!</button>
+    </div>
+</div>
+
+<script src="../shared/config.js"></script>
+<script src="../shared/utils.js"></script>
+<script src="../game/ai.js"></script>
+<script src="api-client.js"></script>
+<script src="auth.js"></script>
+<script src="dashboard.js"></script>
+<script src="../shared/main.js"></script>
+<script src="../shared/click-animations.js"></script>
+</body>
+</html>

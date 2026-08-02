@@ -1,0 +1,596 @@
+/* ============================================================
+   SQL QUEST — RESPONSIVE STYLESHEET
+   Breakpoints:
+     xs  : < 480px   (small phones)
+     sm  : < 640px   (phones)
+     md  : < 768px   (large phones / small tablets)
+     lg  : < 1024px  (tablets)
+   ============================================================ */
+
+/* ──────────────────────────────────────────────
+   GLOBAL / CONTAINER
+────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .container {
+    padding: 12px;
+  }
+}
+
+/* ──────────────────────────────────────────────
+  HEADER
+────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 14px 0;
+    margin-bottom: 20px;
+  }
+
+  .logo {
+    font-size: 1.4rem;
+  }
+
+  .stats {
+    gap: 16px;
+    font-size: 0.85rem;
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    padding-top: 8px;
+    border-top: 1px solid rgba(0,255,245,0.08);
+  }
+
+  .stat-item {
+    font-size: 0.9rem;
+    gap: 6px;
+  }
+
+  .stat-value {
+    font-size: 1.1rem;
+  }
+
+  .heart {
+    font-size: 1.2rem;
+  }
+
+  .user-info,
+  .guest-info {
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .btn-small {
+    padding: 6px 12px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    font-size: 1.15rem;
+  }
+
+  .guest-info,
+  .user-info {
+    width: 100%;
+    justify-content: center;
+    order: 2;
+  }
+
+  .stats {
+    order: 3;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   AUTH SCREEN
+────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .auth-screen {
+    min-height: 50vh;
+    align-items: flex-start;
+    padding-top: 20px;
+  }
+
+  .auth-container {
+    padding: 28px 20px;
+    border-radius: 14px;
+  }
+
+  .auth-title {
+    font-size: 1.2rem;
+    margin-bottom: 22px;
+  }
+
+  .form-group input {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 0.82rem;
+  }
+
+  .auth-switch {
+    font-size: 0.82rem;
+    margin-top: 14px;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   START SCREEN
+────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .start-screen {
+    padding: 30px 10px;
+  }
+
+  .start-title {
+    font-size: 2.2rem;
+  }
+
+  .start-subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .start-title {
+    font-size: 1.65rem;
+  }
+
+  .start-subtitle {
+    font-size: 0.82rem;
+    margin-bottom: 22px;
+  }
+
+  .start-difficulty {
+    margin-bottom: 28px;
+  }
+
+  .start-difficulty label {
+    font-size: 0.8rem;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   DIFFICULTY SELECTOR
+────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .difficulty-selector {
+    gap: 6px;
+  }
+
+  .diff-btn {
+    padding: 10px 8px;
+    font-size: 0.72rem;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   GAME MODE BUTTONS
+────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .game-modes {
+    margin-bottom: 28px;
+  }
+
+  .btn-large {
+    padding: 13px 28px;
+    font-size: 0.9rem;
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .mode-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .mode-buttons .btn {
+    width: 100%;
+    max-width: 280px;
+    padding: 12px 20px;
+    font-size: 0.82rem;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   FEATURES BAR
+────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .features {
+    gap: 12px 20px;
+    margin-top: 28px;
+  }
+
+  .feature-icon {
+    font-size: 1.6rem;
+  }
+
+  .feature-text {
+    font-size: 0.75rem;
+  }
+
+  .feature-clickable {
+    padding: 10px 12px;
+    min-width: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .feature-icon {
+    font-size: 1.4rem;
+  }
+
+  .feature-text {
+    font-size: 0.68rem;
+    white-space: normal;
+    line-height: 1.3;
+  }
+
+  .feature-clickable {
+    padding: 10px 6px;
+    min-width: unset;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   GAME TOOLBAR
+────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .game-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .game-toolbar .difficulty-selector {
+    width: 100%;
+  }
+
+  .back-btn {
+    align-self: flex-end;
+    width: auto;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   GAME AREA (QUESTION + EDITOR PANELS)
+────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .game-area {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .panel {
+    padding: 18px 14px;
+    border-radius: 12px;
+  }
+
+  .panel-title {
+    font-size: 0.82rem;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+  }
+
+  .question-text {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .schema {
+    padding: 12px;
+  }
+
+  .schema-title {
+    font-size: 0.8rem;
+  }
+
+  .table-schema {
+    font-size: 0.78rem;
+    line-height: 1.7;
+  }
+
+  .sql-editor {
+    min-height: 120px;
+    font-size: 0.88rem;
+    padding: 12px;
+  }
+
+  .editor-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .editor-actions .btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 0.8rem;
+  }
+
+  .hint-panel {
+    padding: 12px;
+  }
+
+  .hint-text {
+    font-size: 0.88rem;
+  }
+
+  .points-info {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.78rem;
+  }
+
+  .shortcut-hint {
+    font-size: 0.7rem;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   END SCREEN
+────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .end-screen {
+    padding: 30px 10px;
+  }
+
+  .end-score {
+    font-size: 2.8rem;
+  }
+
+  .end-stats {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .end-stat-value {
+    font-size: 1.2rem;
+  }
+
+  .end-stat-label {
+    font-size: 0.75rem;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   MODALS (GENERAL)
+────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .modal {
+    padding: 26px 18px;
+    border-radius: 14px;
+    margin: 16px;
+    max-width: calc(100vw - 32px);
+  }
+
+  .modal-title {
+    font-size: 1.15rem;
+  }
+
+  .modal-icon {
+    font-size: 3rem;
+    margin-bottom: 14px;
+  }
+
+  .modal-message {
+    font-size: 0.88rem;
+  }
+
+  .modal-points {
+    font-size: 1rem;
+    margin-bottom: 18px;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-actions .btn {
+    width: 100%;
+  }
+
+  .correct-answer {
+    padding: 10px 12px;
+    font-size: 0.82rem;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   LEADERBOARD MODAL
+────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .leaderboard-modal {
+    max-height: 85vh;
+    width: calc(100vw - 32px);
+  }
+
+  .leaderboard-entry {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+
+  .leaderboard-rank {
+    font-size: 0.95rem;
+    min-width: 30px;
+  }
+
+  .leaderboard-username {
+    padding: 0 8px;
+  }
+
+  .leaderboard-score {
+    font-size: 0.9rem;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   FEATURE INFO MODAL
+────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .feature-info-modal {
+    max-width: calc(100vw - 32px);
+  }
+
+  .feature-info-icon {
+    font-size: 2.6rem;
+    margin-bottom: 10px;
+  }
+
+  .feature-info-desc {
+    font-size: 0.8rem;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .feature-info-highlights {
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .feature-highlight-item {
+    padding: 8px 12px;
+    font-size: 0.72rem;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   CHATBOT MODAL
+────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .chatbot-modal {
+    width: calc(100vw - 24px);
+    max-height: 90vh;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .chatbot-header {
+    margin-bottom: 10px;
+  }
+
+  .chatbot-messages {
+    max-height: 40vh;
+    font-size: 0.85rem;
+  }
+
+  .chatbot-input-container {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .chatbot-input-container input {
+    width: 100%;
+    font-size: 0.85rem;
+    padding: 10px 12px;
+  }
+
+  .chatbot-input-container .btn {
+    width: 100%;
+    padding: 10px;
+    font-size: 0.8rem;
+  }
+
+  .chatbot-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .suggestion-btn {
+    flex: 1 1 calc(50% - 6px);
+    font-size: 0.72rem;
+    padding: 7px 8px;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   GLOBAL BUTTON TOUCH TARGETS (accessibility)
+────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .btn, .diff-btn, .btn-small, .suggestion-btn {
+    min-height: 40px;
+    touch-action: manipulation;
+  }
+
+  .btn-close {
+    min-width: 36px;
+    min-height: 36px;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   UTILITY: prevent text overflow on small screens
+────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .username {
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   CHATBOT SIDE PANEL (replaces old modal)
+────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  /* Remove old chatbot modal overrides — side panel handles this */
+  .chatbot-modal { display: none !important; }
+
+  .chatbot-panel {
+    right: 0;
+    left: 0;
+    bottom: 76px;
+    width: 100%;
+    border-radius: 20px 20px 0 0;
+    max-height: 70vh;
+  }
+
+  .chatbot-fab {
+    bottom: 16px;
+    right: 16px;
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   GUIDE BUTTON
+────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .btn-guide {
+    width: 100%;
+    max-width: 280px;
+    padding: 12px 20px;
+    font-size: 0.82rem;
+  }
+}

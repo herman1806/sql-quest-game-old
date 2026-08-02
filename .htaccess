@@ -1,0 +1,22 @@
+# SQL Quest — Hostinger Apache → Node.js reverse proxy
+Options -Indexes
+
+# If Hostinger uses Apache as a front-end proxy to Node on port 3000,
+# these rules forward all traffic to Node. On pure Node.js hosting plans
+# this file is ignored and Node handles routing directly.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Don't rewrite real files/directories
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Forward everything to Node.js on port 3000
+    RewriteRule ^(.*)$ http://localhost:3000/$1 [P,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+</IfModule>

@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Quest — Game Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:      #0a0a1a;
+      --card:    #12122a;
+      --card2:   #1a1a3a;
+      --cyan:    #00fff5;
+      --purple:  #b967ff;
+      --green:   #00ff88;
+      --red:     #ff4757;
+      --yellow:  #ffd32a;
+      --text:    #e0e0e0;
+      --dim:     #7a8aaa;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Fira Code', monospace;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Background grid ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(0,255,245,.06) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 85%, rgba(185,103,255,.06) 0%, transparent 55%),
+        repeating-linear-gradient(0deg, transparent, transparent 48px, rgba(0,255,245,.02) 48px, rgba(0,255,245,.02) 49px),
+        repeating-linear-gradient(90deg, transparent, transparent 48px, rgba(0,255,245,.015) 48px, rgba(0,255,245,.015) 49px);
+      pointer-events: none; z-index: 0;
+    }
+
+    .wrap {
+      position: relative; z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── TOP NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0 20px;
+      border-bottom: 1px solid rgba(0,255,245,.15);
+      margin-bottom: 56px;
+    }
+
+    .nav-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+    }
+
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border: 1px solid rgba(0,255,245,.3);
+      border-radius: 8px;
+      color: var(--cyan);
+      font-family: 'Orbitron', sans-serif;
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-decoration: none;
+      transition: all .2s ease;
+    }
+    .nav-back:hover {
+      background: rgba(0,255,245,.08);
+      box-shadow: 0 0 16px rgba(0,255,245,.15);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 20px 0 60px;
+      animation: fadeUp .5s ease both;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      background: rgba(0,255,245,.08);
+      border: 1px solid rgba(0,255,245,.25);
+      border-radius: 20px;
+      font-size: .72rem;
+      color: var(--cyan);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--dim);
+      font-size: 1rem;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ── SECTION TITLES ── */
+    .section {
+      margin-bottom: 56px;
+      animation: fadeUp .5s ease both;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .section-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(0,255,245,.3), transparent);
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(0,255,245,.1);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 14px;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover {
+      border-color: rgba(0,255,245,.25);
+      transform: translateY(-2px);
+    }
+
+    /* ── STEP CARDS ── */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid rgba(0,255,245,.1);
+      border-radius: 14px;
+      padding: 22px 24px;
+      transition: all .2s;
+    }
+    .step:hover {
+      border-color: rgba(0,255,245,.25);
+      transform: translateX(4px);
+    }
+
+    .step-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      min-width: 36px;
+      line-height: 1;
+      padding-top: 2px;
+    }
+
+    .step-body h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: .85rem;
+      color: var(--text);
+      margin-bottom: 8px;
+      letter-spacing: .05em;
+    }
+
+    .step-body p {
+      font-size: .84rem;
+      color: var(--dim);
+      line-height: 1.65;
+    }
+
+    .step-body code {
+      background: rgba(0,255,245,.1);
+      color: var(--cyan);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: .82rem;
+    }
+
+    /* ── DIFFICULTY CARDS ── */
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .diff-card {
+      border-radius: 14px;
+      padding: 24px 18px;
+      border: 1px solid;
+      text-align: center;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .diff-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .diff-card.easy   { border-color: rgba(0,255,136,.3);  background: rgba(0,255,136,.05); }
+    .diff-card.normal { border-color: rgba(255,211,42,.3); background: rgba(255,211,42,.05); }
+    .diff-card.hard   { border-color: rgba(255,71,87,.3);  background: rgba(255,71,87,.05); }
+
+    .diff-card:hover.easy   { box-shadow: 0 0 24px rgba(0,255,136,.2); }
+    .diff-card:hover.normal { box-shadow: 0 0 24px rgba(255,211,42,.2); }
+    .diff-card:hover.hard   { box-shadow: 0 0 24px rgba(255,71,87,.2); }
+
+    .diff-emoji { font-size: 2rem; margin-bottom: 10px; }
+
+    .diff-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .easy   .diff-label { color: var(--green); }
+    .normal .diff-label { color: var(--yellow); }
+    .hard   .diff-label { color: var(--red); }
+
+    .diff-pts {
+      font-size: 1.5rem;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .easy   .diff-pts { color: var(--green); }
+    .normal .diff-pts { color: var(--yellow); }
+    .hard   .diff-pts { color: var(--red); }
+
+    .diff-pts span { font-size: .7rem; color: var(--dim); vertical-align: middle; }
+
+    .diff-topics {
+      list-style: none;
+      text-align: left;
+      font-size: .75rem;
+      color: var(--dim);
+      line-height: 1.8;
+    }
+    .diff-topics li::before { content: '›  '; color: var(--cyan); }
+
+    /* ── FEATURE PILLS ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .feat-card {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid rgba(0,255,245,.1);
+      border-radius: 12px;
+      padding: 18px 20px;
+      transition: all .2s;
+    }
+    .feat-card:hover {
+      background: var(--card2);
+      border-color: rgba(0,255,245,.22);
+    }
+
+    .feat-icon { font-size: 1.6rem; flex-shrink: 0; }
+
+    .feat-info h4 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: .78rem;
+      color: var(--text);
+      margin-bottom: 5px;
+      letter-spacing: .05em;
+    }
+    .feat-info p { font-size: .77rem; color: var(--dim); line-height: 1.55; }
+
+    /* ── SCORING TABLE ── */
+    .score-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .score-table th {
+      font-family: 'Orbitron', sans-serif;
+      font-size: .72rem;
+      letter-spacing: .1em;
+      color: var(--cyan);
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(0,255,245,.2);
+    }
+    .score-table td {
+      font-size: .82rem;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+      color: var(--dim);
+    }
+    .score-table tr:hover td { background: rgba(0,255,245,.03); color: var(--text); }
+    .score-table .pts { font-family: 'Orbitron', sans-serif; font-weight: 700; }
+    .pts.plus  { color: var(--green); }
+    .pts.minus { color: var(--red); }
+    .pts.life  { color: var(--red); }
+
+    /* ── TIPS ── */
+    .tips-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tip {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px 20px;
+      border-radius: 10px;
+      font-size: .83rem;
+      line-height: 1.6;
+    }
+
+    .tip.green  { background: rgba(0,255,136,.07); border-left: 3px solid var(--green); color: var(--text); }
+    .tip.cyan   { background: rgba(0,255,245,.07); border-left: 3px solid var(--cyan);  color: var(--text); }
+    .tip.yellow { background: rgba(255,211,42,.07); border-left: 3px solid var(--yellow); color: var(--text); }
+    .tip.purple { background: rgba(185,103,255,.07); border-left: 3px solid var(--purple); color: var(--text); }
+
+    .tip-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── SHORTCUT TABLE ── */
+    .shortcuts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .shortcut-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 10px;
+      font-size: .83rem;
+    }
+
+    .shortcut-row .label { color: var(--dim); }
+
+    .keys {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    kbd {
+      display: inline-block;
+      background: var(--card2);
+      border: 1px solid rgba(255,255,255,.15);
+      border-bottom-width: 3px;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: 'Fira Code', monospace;
+      font-size: .78rem;
+      color: var(--cyan);
+    }
+
+    .keys-plus { color: var(--dim); font-size: .75rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 40px 0 0;
+      border-top: 1px solid rgba(0,255,245,.1);
+      margin-top: 40px;
+    }
+
+    footer p {
+      color: var(--dim);
+      font-size: .78rem;
+      line-height: 2;
+    }
+
+    footer strong { color: var(--cyan); }
+
+    /* ── ANIMATION ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .section:nth-child(1) { animation-delay: .05s; }
+    .section:nth-child(2) { animation-delay: .1s; }
+    .section:nth-child(3) { animation-delay: .15s; }
+    .section:nth-child(4) { animation-delay: .2s; }
+    .section:nth-child(5) { animation-delay: .25s; }
+    .section:nth-child(6) { animation-delay: .3s; }
+    .section:nth-child(7) { animation-delay: .35s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { margin-bottom: 32px; }
+      .hero h1 { font-size: 2rem; }
+      .diff-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .card, .step { padding: 18px 16px; }
+      .step { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">SQL QUEST</span>
+    <a href="/dashboard/dashboard.html" class="nav-back">← Back to Game</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">📖 Game Guide & Manual</div>
+    <h1>How to Play<br>SQL Quest</h1>
+    <p>Master database queries through interactive challenges. This guide covers everything you need — from your first query to topping the leaderboard.</p>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">🎮</span>
+      <span class="section-title">About the Game</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="card">
+      <p style="color:var(--dim); font-size:.9rem; line-height:1.8;">
+        <strong style="color:var(--text)">SQL Quest</strong> is an offline browser-based SQL learning game. You're given real database scenarios and asked to write the correct SQL query — no tricks, just real queries. Answer correctly to earn points, use hints if you're stuck, and survive as long as possible with your 3 lives. Your high score is saved to the leaderboard automatically when logged in.
+      </p>
+      <br>
+      <p style="color:var(--dim); font-size:.85rem; line-height:1.7;">
+        ✅ &nbsp; Runs 100% offline in your browser &nbsp;·&nbsp; No internet needed &nbsp;·&nbsp; All data stored locally
+      </p>
+    </div>
+  </div>
+
+  <!-- HOW TO PLAY -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">🕹️</span>
+      <span class="section-title">How to Play</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3>Create an Account or Play as Guest</h3>
+          <p>Register with a username and password to save your scores and appear on the leaderboard. Or click <code>Play as Guest</code> to jump in immediately without saving progress. You can always log in later from the header.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h3>Select Your Difficulty</h3>
+          <p>Pick <code>EASY</code>, <code>NORMAL</code>, or <code>HARD</code> before starting. Higher difficulty = harder queries + more points per correct answer. You can change difficulty mid-game using the buttons at the top.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h3>Read the Question & Schema</h3>
+          <p>Each question tells you exactly what data to retrieve. Study the <strong style="color:var(--text)">Database Schema</strong> panel — it shows every table, column, and data type you'll need to write your query.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <h3>Write Your SQL Query</h3>
+          <p>Type your answer in the SQL editor. You can use the <code>💡 Hint</code> button if you're stuck — but it costs <strong style="color:var(--yellow)">50 points</strong> from your earned reward. Hints guide you without giving away the full answer.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div class="step-body">
+          <h3>Submit & See Feedback</h3>
+          <p>Click <code>Submit</code> or press <code>Ctrl + Enter</code>. If correct — you earn points! If wrong — you lose 1 life ❤️ and the correct answer is revealed so you can learn from it.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">06</div>
+        <div class="step-body">
+          <h3>Survive & Score High</h3>
+          <p>You have <strong style="color:var(--red)">3 lives</strong>. The game ends when all lives are lost. Try to answer as many questions correctly as possible — your score is saved automatically if you're logged in.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIFFICULTY -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">🎯</span>
+      <span class="section-title">Difficulty Levels</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-card easy">
+        <div class="diff-emoji">🟢</div>
+        <div class="diff-label">Easy</div>
+        <div class="diff-pts">100 <span>pts/question</span></div>
+        <ul class="diff-topics">
+          <li>SELECT all columns</li>
+          <li>SELECT specific columns</li>
+          <li>WHERE conditions</li>
+          <li>ORDER BY ASC/DESC</li>
+          <li>LIMIT rows</li>
+          <li>LIKE pattern matching</li>
+          <li>BETWEEN range</li>
+        </ul>
+      </div>
+      <div class="diff-card normal">
+        <div class="diff-emoji">🟡</div>
+        <div class="diff-label">Normal</div>
+        <div class="diff-pts">200 <span>pts/question</span></div>
+        <ul class="diff-topics">
+          <li>GROUP BY</li>
+          <li>Aggregate: COUNT, SUM</li>
+          <li>Aggregate: AVG, MIN, MAX</li>
+          <li>HAVING clause</li>
+          <li>Subqueries</li>
+          <li>AND / OR conditions</li>
+        </ul>
+      </div>
+      <div class="diff-card hard">
+        <div class="diff-emoji">🔴</div>
+        <div class="diff-label">Hard</div>
+        <div class="diff-pts">300 <span>pts/question</span></div>
+        <ul class="diff-topics">
+          <li>Window functions</li>
+          <li>ROW_NUMBER, RANK</li>
+          <li>LEAD / LAG</li>
+          <li>Complex subqueries</li>
+          <li>Self-joins</li>
+          <li>Running totals & %</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">⚙️</span>
+      <span class="section-title">Game Features</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">❤️</div>
+        <div class="feat-info">
+          <h4>3 Lives System</h4>
+          <p>You start with 3 hearts. Every wrong answer costs one life. Lose all 3 and the game ends — think before you submit!</p>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">💡</div>
+        <div class="feat-info">
+          <h4>Hint System</h4>
+          <p>Stuck on a query? Use a hint for guidance. Each hint deducts 50 pts from your question reward — use sparingly!</p>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🏆</div>
+        <div class="feat-info">
+          <h4>Leaderboard</h4>
+          <p>Register an account to save your high score. View the global leaderboard and see where you rank among all players.</p>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">💬</div>
+        <div class="feat-info">
+          <h4>SQL Chatbot</h4>
+          <p>Ask the built-in AI assistant anything about SQL — clauses, syntax, examples. Available anytime from the main menu.</p>
+        </div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🎯</div>
+        <div class="feat-info">
+          <h4>3 Difficulty Levels</h4>
+          <p>Easy, Normal, and Hard modes cater to all SQL skill levels. Switch difficulty anytime — even mid-game!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCORING -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">📊</span>
+      <span class="section-title">Scoring System</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="card" style="padding:0; overflow:hidden;">
+      <table class="score-table">
+        <thead>
+          <tr>
+            <th>Action</th>
+            <th>Effect</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>✅ Correct answer — Easy</td>
+            <td><span class="pts plus">+100 pts</span></td>
+          </tr>
+          <tr>
+            <td>✅ Correct answer — Normal</td>
+            <td><span class="pts plus">+200 pts</span></td>
+          </tr>
+          <tr>
+            <td>✅ Correct answer — Hard</td>
+            <td><span class="pts plus">+300 pts</span></td>
+          </tr>
+          <tr>
+            <td>💡 Using a hint</td>
+            <td><span class="pts minus">−50 pts</span> from question reward</td>
+          </tr>
+          <tr>
+            <td>❌ Wrong answer</td>
+            <td><span class="pts life">−1 life</span> &nbsp;(no point deduction)</td>
+          </tr>
+          <tr>
+            <td>🏆 High score achieved</td>
+            <td><span style="color:var(--yellow)">Saved to leaderboard</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <br>
+    <div class="tip cyan">
+      <span class="tip-icon">ℹ️</span>
+      <span>Hint penalty only reduces the points you <em>earn</em> for that question — it never subtracts from your existing score total.</span>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">💎</span>
+      <span class="section-title">Tips & Tricks</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="tips-list">
+      <div class="tip green">
+        <span class="tip-icon">🟢</span>
+        <span><strong>Beginners:</strong> Start on Easy mode and always read the Database Schema carefully — the table and column names tell you everything you need.</span>
+      </div>
+      <div class="tip cyan">
+        <span class="tip-icon">💡</span>
+        <span><strong>Save your hints:</strong> Only use a hint when you've genuinely tried and failed. The 50 pt penalty adds up quickly over many questions.</span>
+      </div>
+      <div class="tip yellow">
+        <span class="tip-icon">⚡</span>
+        <span><strong>Shortcut power:</strong> Use <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to submit instantly — faster than reaching for the mouse.</span>
+      </div>
+      <div class="tip green">
+        <span class="tip-icon">📚</span>
+        <span><strong>Learn from mistakes:</strong> When you get a wrong answer, the correct SQL is shown. Read it carefully — understanding why it's correct is the fastest way to improve.</span>
+      </div>
+      <div class="tip purple">
+        <span class="tip-icon">🤖</span>
+        <span><strong>Use the Chatbot:</strong> If a SQL concept confuses you, open the SQL Chatbot and ask directly. It explains SELECT, JOINs, GROUP BY, and more in plain language.</span>
+      </div>
+      <div class="tip cyan">
+        <span class="tip-icon">🔠</span>
+        <span><strong>SQL is case-insensitive:</strong> <code>select</code> and <code>SELECT</code> both work. Using UPPERCASE for keywords is recommended for readability but not required.</span>
+      </div>
+      <div class="tip yellow">
+        <span class="tip-icon">🏆</span>
+        <span><strong>Chase the leaderboard:</strong> Register an account so your high scores are saved. Aim for Hard mode — 300 pts per question stacks up fast!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEYBOARD SHORTCUTS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">⌨️</span>
+      <span class="section-title">Keyboard Shortcuts</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="shortcuts">
+      <div class="shortcut-row">
+        <span class="label">Submit your SQL answer</span>
+        <div class="keys"><kbd>Ctrl</kbd> <span class="keys-plus">+</span> <kbd>Enter</kbd></div>
+      </div>
+      <div class="shortcut-row">
+        <span class="label">Indent in the SQL editor</span>
+        <div class="keys"><kbd>Tab</kbd></div>
+      </div>
+      <div class="shortcut-row">
+        <span class="label">Close any modal / popup</span>
+        <div class="keys"><kbd>Esc</kbd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Made with ❤️ for SQL learners &nbsp;·&nbsp; <strong>SQL Quest v0.2</strong></p>
+    <p style="margin-top:6px;">All game data is stored locally in your browser — no server, no tracking.</p>
+    <br>
+    <a href="/dashboard/dashboard.html" class="nav-back" style="display:inline-flex; margin-top:8px;">← Back to Game</a>
+  </footer>
+
+</div>
+</body>
+</html>

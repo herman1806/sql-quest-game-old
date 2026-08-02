@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Quest - User Manual</title>
+    <style>
+        /* Word-compatible styles */
+        body {
+            font-family: 'Calibri', 'Arial', sans-serif;
+            font-size: 11pt;
+            line-height: 1.5;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            color: #333;
+        }
+        
+        h1 {
+            font-size: 24pt;
+            color: #2E5090;
+            border-bottom: 2px solid #2E5090;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            font-size: 16pt;
+            color: #2E5090;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+        
+        h3 {
+            font-size: 13pt;
+            color: #444;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        p {
+            margin-bottom: 10px;
+        }
+        
+        ul, ol {
+            margin-bottom: 15px;
+            padding-left: 25px;
+        }
+        
+        li {
+            margin-bottom: 5px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #2E5090;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+        
+        code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background-color: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        
+        pre {
+            background-color: #f5f5f5;
+            border: 1px solid #ccc;
+            padding: 15px;
+            overflow-x: auto;
+            border-radius: 5px;
+        }
+        
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 10px 15px;
+            margin: 15px 0;
+        }
+        
+        .tip {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 10px 15px;
+            margin: 15px 0;
+        }
+        
+        .warning {
+            background-color: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 10px 15px;
+            margin: 15px 0;
+        }
+        
+        hr {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 30px 0;
+        }
+        
+        .toc {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        
+        .toc h2 {
+            margin-top: 0;
+            border: none;
+        }
+        
+        .toc ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .toc li {
+            margin-bottom: 8px;
+        }
+        
+        .toc a {
+            color: #2E5090;
+            text-decoration: none;
+        }
+        
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Page break for Word */
+        .page-break {
+            page-break-before: always;
+        }
+        
+        /* Print styles */
+        @media print {
+            body {
+                padding: 0;
+            }
+            
+            h1 {
+                font-size: 20pt;
+            }
+            
+            h2 {
+                font-size: 14pt;
+                page-break-after: avoid;
+            }
+            
+            table {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h1>SQL Quest - User Manual</h1>
+
+<div class="toc">
+    <h2>Table of Contents</h2>
+    <ul>
+        <li><a href="#introduction">1. Introduction</a></li>
+        <li><a href="#getting-started">2. Getting Started</a></li>
+        <li><a href="#game-features">3. Game Features</a></li>
+        <li><a href="#how-to-play">4. How to Play</a></li>
+        <li><a href="#scoring-system">5. Scoring System</a></li>
+        <li><a href="#difficulty-levels">6. Difficulty Levels</a></li>
+        <li><a href="#tips-tricks">7. Tips &amp; Tricks</a></li>
+    </ul>
+</div>
+
+<hr>
+
+<h2 id="introduction">1. Introduction</h2>
+
+<p><strong>SQL Quest</strong> is an offline SQL learning game that helps you practice and improve your SQL query writing skills through interactive challenges. Whether you're a beginner or advanced user, this game offers questions suitable for all skill levels.</p>
+
+<p>The game runs entirely in your web browser with no internet connection required!</p>
+
+<hr>
+
+<h2 id="getting-started">2. Getting Started</h2>
+
+<h3>2.1 Creating an Account</h3>
+<ol>
+    <li>Open the game in your web browser</li>
+    <li>On the login screen, click <strong>"Register"</strong></li>
+    <li>Enter your desired username (must be unique)</li>
+    <li>Enter a password (minimum 4 characters)</li>
+    <li>Confirm your password</li>
+    <li>Click <strong>"Register"</strong> - you'll be automatically logged in</li>
+</ol>
+
+<h3>2.2 Logging In</h3>
+<ol>
+    <li>Enter your username and password</li>
+    <li>Click <strong>"Login"</strong></li>
+</ol>
+
+<div class="note">
+    <strong>Note:</strong> Your account and scores are stored locally in your browser. No internet connection is needed!
+</div>
+
+<hr>
+
+<h2 id="game-features">3. Game Features</h2>
+
+<h3>3.1 User Account System</h3>
+<ul>
+    <li>Create personal account to track progress</li>
+    <li>High scores saved automatically</li>
+    <li>View leaderboard to compare with other players</li>
+</ul>
+
+<h3>3.2 Difficulty Levels</h3>
+<ul>
+    <li><strong>Easy</strong>: Basic SELECT queries</li>
+    <li><strong>Normal</strong>: Intermediate queries with GROUP BY and subqueries</li>
+    <li><strong>Hard</strong>: Advanced queries with window functions</li>
+</ul>
+
+<h3>3.3 Hint System</h3>
+<ul>
+    <li>One hint available per question</li>
+    <li>Shows guidance on query structure</li>
+    <li>Costs 50 point penalty when used</li>
+</ul>
+
+<h3>3.4 Lives System</h3>
+<ul>
+    <li>Start with 3 lives</li>
+    <li>Lose 1 life for wrong answers</li>
+    <li>Game ends when lives reach 0</li>
+</ul>
+
+<h3>3.5 Leaderboard</h3>
+<ul>
+    <li>View top players ranked by high score</li>
+    <li>See your rank among all players</li>
+</ul>
+
+<hr>
+
+<h2 id="how-to-play">4. How to Play</h2>
+
+<h3>Step 1: Select Difficulty</h3>
+<p>Choose your difficulty level by clicking <strong>EASY</strong>, <strong>NORMAL</strong>, or <strong>HARD</strong> buttons.</p>
+
+<h3>Step 2: Read the Question</h3>
+<p>Each question tells you what data to retrieve from the database schema shown below the question.</p>
+
+<h3>Step 3: Write Your SQL Query</h3>
+<p>Type your SQL query in the editor area. Use the database schema provided to understand the table structure.</p>
+
+<h3>Step 4: Submit Your Answer</h3>
+<ul>
+    <li>Click <strong>"Submit"</strong> button, OR</li>
+    <li>Press <strong>Ctrl + Enter</strong> on your keyboard</li>
+</ul>
+
+<h3>Step 5: Get Feedback</h3>
+<ul>
+    <li><strong>Correct!</strong> - You earn points (minus hint penalty if used)</li>
+    <li><strong>Incorrect</strong> - You lose 1 life, and the correct answer is shown</li>
+</ul>
+
+<h3>Step 6: Continue or Game Over</h3>
+<ul>
+    <li>If you have lives left, you proceed to the next question</li>
+    <li>If lives = 0, the game ends and shows your final score</li>
+</ul>
+
+<div class="tip">
+    <strong>Tip:</strong> You can change difficulty anytime during the game using the buttons at the top!
+</div>
+
+<hr>
+
+<h2 id="scoring-system">5. Scoring System</h2>
+
+<table>
+    <tr>
+        <th>Action</th>
+        <th>Points</th>
+    </tr>
+    <tr>
+        <td>Correct answer (Easy)</td>
+        <td>+100</td>
+    </tr>
+    <tr>
+        <td>Correct answer (Normal)</td>
+        <td>+200</td>
+    </tr>
+    <tr>
+        <td>Correct answer (Hard)</td>
+        <td>+300</td>
+    </tr>
+    <tr>
+        <td>Using a hint</td>
+        <td>-50</td>
+    </tr>
+    <tr>
+        <td>Wrong answer</td>
+        <td>-1 life</td>
+    </tr>
+</table>
+
+<div class="note">
+    <strong>Note:</strong> Points are only deducted from earned points, not from your total score. Using a hint reduces the points you earn for that question, but doesn't subtract from your existing score.
+</div>
+
+<hr>
+
+<h2 id="difficulty-levels">6. Difficulty Levels</h2>
+
+<h3>Easy Level (100 points/question)</h3>
+<p>Topics covered:</p>
+<ul>
+    <li>SELECT all columns</li>
+    <li>SELECT specific columns</li>
+    <li>WHERE conditions</li>
+    <li>ORDER BY (ASC/DESC)</li>
+    <li>LIMIT</li>
+    <li>LIKE pattern matching</li>
+    <li>BETWEEN range</li>
+</ul>
+
+<h3>Normal Level (200 points/question)</h3>
+<p>Topics covered:</p>
+<ul>
+    <li>GROUP BY</li>
+    <li>Aggregate functions (AVG, COUNT, SUM, MIN, MAX)</li>
+    <li>HAVING clause</li>
+    <li>Subqueries</li>
+    <li>Multiple conditions with AND/OR</li>
+</ul>
+
+<h3>Hard Level (300 points/question)</h3>
+<p>Topics covered:</p>
+<ul>
+    <li>Window functions (ROW_NUMBER, LEAD, LAG)</li>
+    <li>Complex subqueries</li>
+    <li>Self-joins</li>
+    <li>Running totals</li>
+    <li>Percentage calculations</li>
+    <li>Advanced GROUP BY with calculations</li>
+</ul>
+
+<div class="page-break"></div>
+
+<hr>
+
+<h2 id="tips-tricks">7. Tips &amp; Tricks</h2>
+
+<h3>For Beginners</h3>
+<ol>
+    <li>Start with <strong>Easy</strong> mode to understand basic SQL syntax</li>
+    <li>Pay attention to the <strong>Database Schema</strong> - it shows table structure</li>
+    <li>Use the <strong>Hint</strong> button when stuck - it guides you without giving the full answer</li>
+</ol>
+
+<h3>For Intermediate Users</h3>
+<ol>
+    <li>Practice <strong>Normal</strong> mode to learn aggregate functions</li>
+    <li>Try to answer without hints to earn bonus points</li>
+    <li>Remember: WHERE filters rows, HAVING filters groups</li>
+</ol>
+
+<h3>For Advanced Users</h3>
+<ol>
+    <li>Challenge yourself with <strong>Hard</strong> mode</li>
+    <li>Learn window functions through the hints</li>
+    <li>Aim for high scores to top the leaderboard!</li>
+</ol>
+
+<h3>General Tips</h3>
+<ul>
+    <li>SQL keywords are case-insensitive, but using UPPERCASE is recommended for readability</li>
+    <li>Always check your spelling and syntax</li>
+    <li>Test your query mentally before submitting</li>
+    <li>Review correct answers to learn from mistakes</li>
+</ul>
+
+<div class="tip">
+    <strong>Pro Tip:</strong> The keyboard shortcut <strong>Ctrl + Enter</strong> submits your answer quickly!
+</div>
+
+<hr>
+
+<h2>Database Schema Reference</h2>
+
+<p>All questions use the <strong>employees</strong> table with this structure:</p>
+
+<pre>employees(id, name, department, salary)</pre>
+
+<p><strong>Column Descriptions:</strong></p>
+<ul>
+    <li><code>id</code> - Employee ID (primary key)</li>
+    <li><code>name</code> - Employee name</li>
+    <li><code>department</code> - Department name (e.g., Sales, IT, HR)</li>
+    <li><code>salary</code> - Employee salary (numeric)</li>
+</ul>
+
+<hr>
+
+<h2>Keyboard Shortcuts</h2>
+
+<table>
+    <tr>
+        <th>Shortcut</th>
+        <th>Action</th>
+    </tr>
+    <tr>
+        <td>Ctrl + Enter</td>
+        <td>Submit answer</td>
+    </tr>
+    <tr>
+        <td>Tab</td>
+        <td>Indent in editor</td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>Troubleshooting</h2>
+
+<h3>Can't register?</h3>
+<ul>
+    <li>Make sure username is unique</li>
+    <li>Password must be at least 4 characters</li>
+    <li>Passwords must match</li>
+</ul>
+
+<h3>Score not saving?</h3>
+<ul>
+    <li>Make sure you're logged in to your account</li>
+    <li>Scores are saved automatically at end of each game</li>
+</ul>
+
+<h3>Leaderboard not updating?</h3>
+<ul>
+    <li>Refresh the page</li>
+    <li>Check if you're logged in</li>
+</ul>
+
+<div class="warning">
+    <strong>Important:</strong> All data (accounts, scores) is stored locally in your browser's localStorage. No data is sent to any server. Your progress remains on your device.
+</div>
+
+<hr>
+
+<div style="text-align: center; margin-top: 40px;">
+    <p style="font-size: 14pt; color: #2E5090;"><strong>Enjoy playing SQL Quest!</strong></p>
+    <p>Happy querying! 🎮</p>
+</div>
+
+</body>
+</html>
